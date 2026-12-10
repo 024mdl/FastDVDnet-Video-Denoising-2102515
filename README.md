@@ -100,7 +100,7 @@ The dataset is not distributed with this repository.
 ### Step 2: Open the notebook
 Open:
 
-`notebooks/515_termproject_thisone.ipynb`
+`notebooks/515_termproject.ipynb`
 
 in Google Colab.
 
