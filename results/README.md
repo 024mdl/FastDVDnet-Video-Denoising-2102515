@@ -1,53 +1,37 @@
 # Experimental Results
-This folder contains the evaluation results produced by the pretrained FastDVDnet model for the video denoising experiments.
 
-## 1. Experimental Overview
-- **Model:** FastDVDnet (pretrained weights; no additional training)
+This folder contains the experimental results obtained from evaluating the pretrained FastDVDnet model on the Set8 video dataset.
+
+## 1. Experiment Configuration
 - **Dataset:** Set8 (8 video sequences)
+- **Model:** Pretrained FastDVDnet
 - **Noise type:** Additive Gaussian noise
 - **Noise levels:** σ = 10, 30, 50, and 60
 - **Random seed:** 42
-- **Evaluation:** Up to the first 85 frames per sequence, or all available frames if fewer than 85.
+- **Frames evaluated:** Up to 85 frames per sequence, or all available frames if fewer than 85.
 
-## 2. Results Structure
-The results are organized as follows:
-
-```text
-results/
-├── README.md
-├── metrics_per_sequence.csv
-├── metrics_summary.csv
-├── runtime_summary.csv
-├── plots/
-│   ├── [metric comparison plots]
-│   └── ...
-├── logs/
-│   └── [experiment log files]
-└── videos/
-    └── [selected visual comparison videos]
-```
-
-## 3. Result Files
-| File or folder | Description |
+## 2. Result Files
+| File | Description |
 |---|---|
-| `metrics_per_sequence.csv` | Quantitative evaluation metrics for individual video sequences. |
+| `metrics_per_sequence.csv` | Evaluation metrics for individual video sequences. |
 | `metrics_summary.csv` | Average evaluation metrics across the evaluated sequences. |
 | `runtime_summary.csv` | Runtime measurements from the experiments. |
-| `plots/` | Graphs visualizing the experimental results. |
-| `logs/` | Experiment logs for the evaluated sequences and noise levels. |
-| `videos/` | Selected video outputs for visual comparison, if included. |
+| `experiment_logs.zip` | Experiment logs collected from the individual sequence and noise-level folders. |
 
-## 4. Evaluation Metrics
-The experiments use the following metrics:
+## 3. Evaluation Metrics
+The experiments evaluate video denoising performance using:
 
-- **PSNR-Y:** Measures reconstruction quality using the luminance component.
-- **SSIM-Y:** Measures structural similarity using the luminance component.
-- **LPIPS:** Measures perceptual similarity between images.
-- **Temporal Warping Error:** Evaluates temporal consistency between consecutive video frames.
+- **PSNR-Y:** Luminance-based reconstruction quality.
+- **SSIM-Y:** Luminance-based structural similarity.
+- **LPIPS:** Perceptual similarity.
+- **Temporal Warping Error:** Temporal consistency between consecutive frames.
 
-## 5. Reproduction
-The experiments can be reproduced using the notebook in the `notebooks/` directory and the configuration file in `configs/experiment_config.yaml`.
+## 4. Notes
+The CSV files contain the quantitative results used for the project evaluation.
 
-Refer to the main repository `README.md` for environment setup, dataset preparation, and execution instructions.
+The experiment logs are included to provide additional information about the execution of the experiments.
 
-The dataset is not included in this repository. Users must obtain the required video sequences separately and arrange them according to the instructions in the main README.
+The graphs and intermediate frame images are not included in this repository. They were retained separately as supporting experimental outputs.
+
+For experiment setup and reproduction instructions, refer to the main repository `README.md`.
+
