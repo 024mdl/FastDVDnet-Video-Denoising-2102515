@@ -1,0 +1,39 @@
+project: FastDVDnet Video Denoising
+course: 2102515
+
+model:
+  name: FastDVDnet
+  repository: https://github.com/m-tassano/fastdvdnet
+  commit: c8fdf6182a0340e89dd18f5df25b47337cbede6f
+  weights: model.pth
+  training: false
+
+environment:
+  platform: Google Colab
+  python: "3.13.18"
+  pytorch: "2.14.1+cu130"
+  gpu: NVIDIA Tesla T4
+
+dataset:
+  name: Set8
+  max_frames: 85
+  sequences:
+    - hypersmooth
+    - motorbike
+    - rafting
+    - snowboard
+    - park_joy
+    - sunflower
+    - touchdown
+    - tractor
+
+experiment:
+  noise_type: additive Gaussian
+  noise_levels: [10, 30, 50, 60]
+  random_seed: 42
+
+metrics:
+  - PSNR-Y
+  - SSIM-Y
+  - LPIPS
+  - Temporal warping error
